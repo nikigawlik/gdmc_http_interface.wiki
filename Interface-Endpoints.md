@@ -57,6 +57,28 @@ could return:
  
 `minecraft:stone`
 
+if you set the `includeState` query parameter to true, like this
+
+`GET http://localhost:9000/blocks?x=-354&y=48&z=1023&includeState=true`
+
+you will get block state information, which could for example look like this:
+
+`minecraft:furnace[facing=east,lit=false]`
+
+You can also set the 'Accept' header of your http request to `application/json`. This will return the data in JSON format, which many languages handle well out of the box.
+
+The above example return value would look like this in JSON:
+
+```
+{
+    "id": "minecraft:furnace",
+    "state": {
+        "facing": "east",
+        "lit": "false"
+    }
+}
+```
+
 ### Set a block
 
 `PUT http://localhost:9000/blocks?x=<int>&y=<int>&z=<int>`
@@ -113,6 +135,53 @@ request body:
 The /blocks endpoint can also contain multiple lines, with each line corresponding to setting one block. The x, y, and z coordinates can be specified in tilde notation (`~1 ~2 ~3`). In that case they are relative to the position specified in the x, y and z query parameters.
 
 It is completely feasible to send hundreds of blocks at once with this endpoint. Minecraft will then place them as quickly as possible and return the request once it has placed all the blocks.
+
+### Controlling block update behavior
+
+In Minecraft destroying or placing a block will cause a 'block update'. A block update tells neighboring blocks to react to the change. An example would be for water to flow in to the newly created space, a torch to pop off after the block it was on has been destroyed or a fence to connect to a newly placed fence post.
+
+If for performance or stability reasons you want to avoid block updates you can set the query parameter `doBlockUpdates` to false. 
+
+`PUT http://localhost:9000/blocks?x=<int>&y=<int>&z=<int>&doBlockUpdates=false`
+
+But be warned, this can cause cosmetic issues such as fences not connecting automatically!
+
+By default blocks placed through the interface will not cause any items to be dropped. In the example of the torch, if a block is detroyed, and attached torch will be destroyed too, but not drop as an item. 
+
+If for some reason you do want items to drop you can set the `spawnDrops` query parameter to true.
+
+`PUT http://localhost:9000/blocks?x=<int>&y=<int>&z=<int>&spawnDrops=true`
+
+Both of these qury parameters set certain 'block update flags' internally.
+
+If you know what you are doing you can also set the block update behavior manually. But be careful, because this can cause glitchy behavior!
+
+You can set the block update flags with the query parameter `customFlags`. It is a bit string consisting of 7 bits and it will override the behavior set by `doBlockUpdates` and `spawnDrops`.
+
+`PUT http://localhost:9000/blocks?x=<int>&y=<int>&z=<int>&customFlags=0000010`
+
+The flags are as follows:
+
+| bit string | effect                                                                      |
+|------------|-----------------------------------------------------------------------------|
+| 0000001    | will cause a block update.                                                  |
+| 0000010    | will send the change to clients.                                            |
+| 0000100    | will prevent the block from being re-rendered.                              |
+| 0001000    | will force any re-renders to run on the main thread instead                 |
+| 0010000    | will prevent neighbor reactions (e.g. fences connecting, observers pulsing) |
+| 0100000    | will prevent neighbor reactions from spawning drops.                        |
+| 1000000    | will signify the block is being moved.                                      |
+
+You can combine these flags as you wish, for example 0100011 will cause a block update _and_ send the change to clients _and_ prevent neighbor reactions. You should always have the 0000010 flag active, otherwise you will get invisible block glitches.
+
+The following list shows you which block update flags `doBlockUpdates` and `spawnDrops` get evaluated to internally:
+
+```
+doBlockUpdates=False, spawnDrops=False -> 0110010
+doBlockUpdates=False, spawnDrops=True  -> 0110010
+doBlockUpdates=True,  spawnDrops=False -> 0100011    (default behavior)
+doBlockUpdates=True,  spawnDrops=True  -> 0000011
+```
 
 ### Get chunk data
 

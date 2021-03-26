@@ -2,7 +2,7 @@
 
 You need to own a copy of Minecraft (Java Version) and have it installed on your machine. 
 
-Get the [Forge Mod Launcher](https://files.minecraftforge.net/) (Download Recommended -> Installer) and install it (client install, but server should work, too). The latest version I tested is 1.16.4-35.1.15, but newer versions should work just fine.
+Get the [Forge Mod Launcher](https://files.minecraftforge.net/) (Download Recommended -> Installer) and install it (client install, but server should work, too). The latest version I tested is 1.16.5-36.1.0, but newer versions should work, too.
 
 Open your Minecraft Launcher, the Forge Installation should have appeared there.
 

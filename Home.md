@@ -1,6 +1,6 @@
 ## Minecraft HTTP Interface Mod Wiki
 
-Welcome to the wiki pages for Minecraft HTTP Interface Mod. It is currently a WIP, but feel free to check out these pages:
+Welcome to the wiki pages for Minecraft HTTP Interface Mod. It is currently a pretty bare bones, but feel free to check out these pages:
 
 [[Installation]]
 

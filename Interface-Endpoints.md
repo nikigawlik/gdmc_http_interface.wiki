@@ -174,7 +174,7 @@ The flags are as follows:
 
 You can combine these flags as you wish, for example 0100011 will cause a block update _and_ send the change to clients _and_ prevent neighbor reactions. You should always have the 0000010 flag active, otherwise you will get invisible block glitches.
 
-The following list shows you which block update flags `doBlockUpdates` and `spawnDrops` get evaluated to internally:
+The following list shows which block update flags `doBlockUpdates` and `spawnDrops` get evaluated to internally:
 
 ```
 doBlockUpdates=False, spawnDrops=False -> 0110010

@@ -136,7 +136,7 @@ The /blocks endpoint can also contain multiple lines, with each line correspondi
 
 It is completely feasible to send hundreds of blocks at once with this endpoint. Minecraft will then place them as quickly as possible and return the request once it has placed all the blocks.
 
-### Controlling block update behavior
+#### Controlling block update behavior
 
 In Minecraft destroying or placing a block will cause a 'block update'. A block update tells neighboring blocks to react to the change. An example would be for water to flow in to the newly created space, a torch to pop off after the block it was on has been destroyed or a fence to connect to a newly placed fence post.
 
